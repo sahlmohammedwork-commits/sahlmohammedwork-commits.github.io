@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahl Mohammed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F5F3;
+    --surface:#FFFFFF;
+    --surface-2:#EAEEEC;
+    --ink:#14181A;
+    --ink-soft:#4B5450;
+    --ink-faint:#7C8783;
+    --line:rgba(20,24,22,.13);
+    --accent:#B9791E;
+    --accent-ink:#241705;
+    --accent-soft:#F1DDB8;
+    --ev:#1E7A52;
+    --ev-soft:#DCEEE4;
+    --shadow: 0 1px 2px rgba(20,24,22,.04), 0 8px 24px -12px rgba(20,24,22,.18);
+    --radius: 10px;
+    --serif:'Fraunces', 'Iowan Old Style', 'Palatino Linotype', serif;
+    --sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1311;
+      --surface:#161B18;
+      --surface-2:#1D2320;
+      --ink:#ECEFED;
+      --ink-soft:#AAB3AE;
+      --ink-faint:#78827D;
+      --line:rgba(236,239,237,.13);
+      --accent:#E3A94A;
+      --accent-ink:#1B1101;
+      --accent-soft:#3A2C13;
+      --ev:#4FB884;
+      --ev-soft:#173327;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px -12px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1311;
+    --surface:#161B18;
+    --surface-2:#1D2320;
+    --ink:#ECEFED;
+    --ink-soft:#AAB3AE;
+    --ink-faint:#78827D;
+    --line:rgba(236,239,237,.13);
+    --accent:#E3A94A;
+    --accent-ink:#1B1101;
+    --accent-soft:#3A2C13;
+    --ev:#4FB884;
+    --ev-soft:#173327;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px -12px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--accent-soft); color:var(--accent-ink);}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---- top strip ---- */
+  .topstrip{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .topnav .mark{color:var(--ink); font-weight:600;}
+  .topnav nav{display:flex; gap:22px;}
+  .topnav nav a{text-decoration:none; color:var(--ink-soft); transition:color .15s ease;}
+  .topnav nav a:hover, .topnav nav a:focus-visible{color:var(--accent);}
+
+  /* ---- hero ---- */
+  .hero{padding:72px 0 44px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ev); display:flex; align-items:center; gap:8px; margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:""; width:7px; height:7px; border-radius:50%; background:var(--ev);
+    box-shadow:0 0 0 3px var(--ev-soft);
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(40px, 7vw, 64px);
+    line-height:1.03;
+    letter-spacing:-.01em;
+    margin:0 0 14px;
+    text-wrap:balance;
+    animation: rise .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .role{
+    font-size:19px; color:var(--ink-soft); max-width:56ch; margin:0 0 28px;
+    text-wrap:pretty;
+  }
+  .role strong{color:var(--ink); font-weight:600;}
+
+  .contact-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px;}
+  .pill{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:9px 15px; border-radius:100px;
+    border:1px solid var(--line); background:var(--surface);
+    font-size:14px; text-decoration:none; color:var(--ink);
+    transition:border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .pill:hover, .pill:focus-visible{border-color:var(--accent); transform:translateY(-1px); background:var(--surface-2);}
+  .pill.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600;}
+  .pill.primary:hover{background:var(--accent); filter:brightness(1.06);}
+
+  .ticker{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    background:var(--surface); box-shadow:var(--shadow);
+  }
+  .ticker div{
+    padding:16px 18px; border-right:1px solid var(--line);
+  }
+  .ticker div:last-child{border-right:none;}
+  .ticker .num{
+    font-family:var(--mono); font-variant-numeric:tabular-nums;
+    font-size:22px; font-weight:600; color:var(--ink);
+    display:block;
+  }
+  .ticker .lbl{
+    font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  /* ---- sections ---- */
+  section{padding:56px 0; border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:28px;}
+  .sec-head .idx{font-family:var(--mono); color:var(--ink-faint); font-size:13px;}
+  h2{
+    font-family:var(--serif); font-weight:600; font-size:28px; margin:0;
+    letter-spacing:-.01em;
+  }
+  .lede{font-size:16.5px; color:var(--ink-soft); max-width:64ch; margin:0 0 8px;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:36px; align-items:start;}
+  @media (max-width:680px){.about-grid{grid-template-columns:1fr;}}
+  .fact-list{display:flex; flex-direction:column; gap:14px;}
+  .fact{display:flex; justify-content:space-between; gap:16px; padding-bottom:12px; border-bottom:1px dashed var(--line); font-size:14.5px;}
+  .fact .k{color:var(--ink-faint); font-family:var(--mono); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; padding-top:2px;}
+  .fact .v{text-align:right; color:var(--ink);}
+
+  /* project feature */
+  .project-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:32px; box-shadow:var(--shadow);
+  }
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:6px;}
+  .project-title{font-family:var(--serif); font-size:24px; font-weight:600; margin:0;}
+  .project-link{
+    font-family:var(--mono); font-size:13px; text-decoration:none; color:var(--ev);
+    border:1px solid var(--ev); border-radius:100px; padding:6px 13px;
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  .project-link:hover{background:var(--ev); color:var(--surface);}
+  .project-desc{color:var(--ink-soft); max-width:66ch; margin:14px 0 24px;}
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+    margin-bottom:24px;
+  }
+  @media (max-width:680px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+  .stat-grid div{background:var(--surface); padding:14px 16px;}
+  .stat-grid .num{font-family:var(--mono); font-weight:600; font-size:19px; font-variant-numeric:tabular-nums; display:block;}
+  .stat-grid .lbl{font-size:12px; color:var(--ink-faint);}
+  .ev-note{
+    display:flex; gap:10px; align-items:flex-start; padding:14px 16px;
+    background:var(--ev-soft); border-radius:8px; font-size:14px; color:var(--ink);
+    margin-bottom:22px;
+  }
+  .ev-note .tag{
+    font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.03em;
+    color:var(--ev); background:var(--surface); border:1px solid var(--ev);
+    border-radius:5px; padding:2px 6px; white-space:nowrap;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+    background:var(--surface-2); border:1px solid var(--line); border-radius:6px;
+    padding:5px 9px;
+  }
+
+  /* experience timeline */
+  .tl{display:flex; flex-direction:column;}
+  .tl-item{
+    display:grid; grid-template-columns:150px 1fr; gap:24px;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .tl-item:last-child{border-bottom:none;}
+  @media (max-width:600px){.tl-item{grid-template-columns:1fr; gap:6px;}}
+  .tl-when{font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); padding-top:3px;}
+  .tl-role{font-weight:600; font-size:16.5px; margin:0 0 2px;}
+  .tl-org{color:var(--ink-soft); font-size:14.5px; margin:0 0 12px;}
+  .tl-bullets{margin:0 0 12px; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  .tl-bullets li{margin-bottom:6px;}
+  .badge-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:var(--mono); font-size:11.5px; font-weight:600;
+    color:var(--ev); background:var(--ev-soft); border-radius:5px; padding:4px 8px;
+  }
+  .badge::before{content:"+EV"; font-size:9.5px; opacity:.75; letter-spacing:.02em;}
+
+  /* education */
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:680px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-card{border:1px solid var(--line); border-radius:10px; padding:20px; background:var(--surface);}
+  .edu-card h3{font-family:var(--serif); font-size:18px; margin:0 0 4px; font-weight:600;}
+  .edu-card .when{font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin-bottom:10px;}
+  .edu-card p{margin:0; font-size:14px; color:var(--ink-soft);}
+  .course-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+  .course-tags span{font-size:11.5px; font-family:var(--mono); color:var(--ink-soft); background:var(--surface-2); border-radius:5px; padding:3px 7px;}
+
+  /* skills */
+  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:680px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-group{border-left:2px solid var(--accent); padding-left:16px;}
+  .skill-group h4{
+    font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--ink-faint); margin:0 0 10px; font-weight:600;
+  }
+  .skill-group .chips{gap:6px;}
+
+  /* footer */
+  footer{padding:48px 0 64px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;}
+  footer h2{margin-bottom:10px;}
+  .foot-note{font-size:13px; color:var(--ink-faint); font-family:var(--mono);}
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="wrap topnav">
+    <span class="mark">SM</span>
+    <nav>
+      <a href="#project">Project</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Information Science · Data Science &amp; Analytics</div>
+  <h1>Sahl Mohammed</h1>
+  <p class="role">
+    Information Science student at the University of South Florida, concentrating in
+    <strong>Data Science &amp; Analytics</strong>. I build quantitative tools on the side —
+    most recently a calibrated sports-forecasting platform — and manage an industrial
+    asset portfolio alongside coursework.
+  </p>
+  <div class="contact-row">
+    <a class="pill primary" href="mailto:sahlmohammedwork@gmail.com">Email me</a>
+    <a class="pill" href="https://www.linkedin.com/in/sahlmohammed" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pill" href="https://github.com/sahlmohammedwork-commits" target="_blank" rel="noopener">GitHub</a>
+    <a class="pill" href="https://sahlufc.onrender.com" target="_blank" rel="noopener">Live project ↗</a>
+  </div>
+  <div class="ticker">
+    <div><span class="num">0.67</span><span class="lbl">Model AUC</span></div>
+    <div><span class="num">7,000+</span><span class="lbl">Fights trained on</span></div>
+    <div><span class="num">24</span><span class="lbl">Engineered features</span></div>
+    <div><span class="num">6</span><span class="lbl">Sportsbooks tracked</span></div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
+      <p class="lede">
+        I like problems where you can actually check your work against a number.
+        Most of my recent time has gone into a full-stack analytics platform that
+        prices UFC fights the way a trading desk prices a market — model, calibrate,
+        compare to the book, size the bet. Outside of that I manage a family
+        industrial-leasing portfolio across two countries, which is its own lesson
+        in compliance, negotiation, and keeping systems running with no one watching.
+      </p>
+    </div>
+    <div class="fact-list">
+      <div class="fact"><span class="k">Location</span><span class="v">Tampa, FL</span></div>
+      <div class="fact"><span class="k">Graduating</span><span class="v">December 2026</span></div>
+      <div class="fact"><span class="k">Certifications</span><span class="v">Azure, AWS, Security+, A+</span></div>
+      <div class="fact"><span class="k">Stack</span><span class="v">Python · SQL · FastAPI · Azure/AWS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">02</span><h2>Featured build</h2></div>
+    <div class="project-card">
+      <div class="project-top">
+        <h3 class="project-title">Sahl UFC Predictor</h3>
+        <a class="project-link" href="https://sahlufc.onrender.com" target="_blank" rel="noopener">sahlufc.onrender.com ↗</a>
+      </div>
+      <p class="project-desc">
+        A quantitative, trading-style analytics platform for UFC fights: a calibrated
+        XGBoost classifier trained on historical fight data, wrapped in a custom Elo
+        system and a differential feature engine, then checked against live sportsbook
+        odds to see where the market is mispricing a fight.
+      </p>
+      <div class="stat-grid">
+        <div><span class="num">2,200+</span><span class="lbl">Athletes covered</span></div>
+        <div><span class="num">0.67</span><span class="lbl">Walk-forward AUC</span></div>
+        <div><span class="num">5%</span><span class="lbl">Half-Kelly bankroll cap</span></div>
+        <div><span class="num">Weekly</span><span class="lbl">Automated retraining</span></div>
+      </div>
+      <div class="ev-note">
+        <span class="tag">VIG-STRIP</span>
+        <span>Strips the bookmaker's built-in margin out of live odds to recover a true
+        market-implied probability, then flags fights where the model disagrees with
+        the market by enough to matter.</span>
+      </div>
+      <div class="chips">
+        <span class="chip">XGBoost</span>
+        <span class="chip">Isotonic calibration</span>
+        <span class="chip">SHAP</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">pandas / scikit-learn</span>
+        <span class="chip">The Odds API</span>
+        <span class="chip">CI + weekly retrain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">03</span><h2>Experience</h2></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-when">Jan 2018 — Present</div>
+        <div>
+          <p class="tl-role">Industrial Asset Manager</p>
+          <p class="tl-org">Private Family Portfolio · Hyderabad, India</p>
+          <ul class="tl-bullets">
+            <li>Manage leasing and daily operations for an industrial manufacturing facility valued near $500,000.</li>
+            <li>Negotiate commercial lease terms with international manufacturing tenants to protect long-term returns.</li>
+            <li>Coordinate cross-border vendor management, tax filings, and multi-jurisdiction compliance with local advisors.</li>
+          </ul>
+          <div class="badge-row"><span class="badge">Full occupancy sustained</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">May — Aug 2024</div>
+        <div>
+          <p class="tl-role">IT Intern</p>
+          <p class="tl-org">Team Titans IT Solutions · Tampa, FL</p>
+          <ul class="tl-bullets">
+            <li>Built and maintained the company WordPress site, improving responsiveness and SEO.</li>
+            <li>Supported cloud services and maintenance across internal and external environments.</li>
+            <li>Worked hands-on with Azure VMs and storage for enterprise application deployment.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge">+15% site traffic in 2 months</span>
+            <span class="badge">~99% uptime</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">Jan 2023 — Jul 2024</div>
+        <div>
+          <p class="tl-role">Director of Communications</p>
+          <p class="tl-org">Student Government Association · Hillsborough Community College</p>
+          <ul class="tl-bullets">
+            <li>Built a multi-channel outreach strategy reaching 1,000+ students.</li>
+            <li>Led a 15-member content team; ASGA-certified in public speaking.</li>
+          </ul>
+          <div class="badge-row"><span class="badge">+60% event participation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">04</span><h2>Education</h2></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>University of South Florida</h3>
+        <div class="when">B.S., Information Science — Data Science &amp; Analytics · Expected Dec 2026</div>
+        <p>Tampa, FL</p>
+        <div class="course-tags">
+          <span>Data Mining &amp; ML</span><span>Statistics &amp; Probability</span>
+          <span>Database Systems (SQL)</span><span>Data Visualization</span>
+          <span>Project Management</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <h3>Hillsborough Community College</h3>
+        <div class="when">A.A., Computer Information Systems · Aug 2022 – Jul 2024</div>
+        <p>Tampa, FL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">05</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>Programming &amp; Data</h4>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span>
+          <span class="chip">Java</span><span class="chip">C++</span><span class="chip">C#</span>
+          <span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span>
+          <span class="chip">XGBoost</span><span class="chip">TensorFlow</span><span class="chip">SHAP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Analytics &amp; Visualization</h4>
+        <div class="chips">
+          <span class="chip">Statistical modeling</span><span class="chip">Machine learning</span>
+          <span class="chip">Feature engineering</span><span class="chip">Model calibration</span>
+          <span class="chip">Tableau</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Cloud &amp; Infrastructure</h4>
+        <div class="chips">
+          <span class="chip">Azure</span><span class="chip">AWS</span><span class="chip">FastAPI</span>
+          <span class="chip">REST APIs</span><span class="chip">Git/GitHub</span><span class="chip">CI/CD</span>
+          <span class="chip">MySQL</span><span class="chip">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Certifications</h4>
+        <div class="chips">
+          <span class="chip">Azure Fundamentals</span><span class="chip">Azure AI Fundamentals</span>
+          <span class="chip">AWS Cloud Practitioner</span><span class="chip">CompTIA Security+</span>
+          <span class="chip">CompTIA A+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">06</span><h2>Get in touch</h2></div>
+    <div class="foot-grid">
+      <div class="contact-row" style="margin-bottom:0;">
+        <a class="pill primary" href="mailto:sahlmohammedwork@gmail.com">sahlmohammedwork@gmail.com</a>
+        <a class="pill" href="https://www.linkedin.com/in/sahlmohammed" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="https://github.com/sahlmohammedwork-commits" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <span class="foot-note">Tampa, FL · Updated Sept 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
