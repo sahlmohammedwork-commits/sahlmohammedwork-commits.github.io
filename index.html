@@ -225,6 +225,16 @@
   }
 
   /* briefs */
+
+  /* policy report feature */
+  .policy-card{margin-top:20px;}
+  .policy-card .frame{color:var(--ink-soft); max-width:70ch; margin:10px 0 16px; font-size:15.5px;}
+  .policy-links{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px;}
+  .claim-table{width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0 6px;}
+  .claim-table th,.claim-table td{border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; color:var(--ink-soft);}
+  .claim-table th{color:var(--ink); background:var(--surface-2); font-weight:600;}
+  .table-wrap{overflow-x:auto;}
+  .tcap{font-size:13px; color:var(--ink-faint); margin:0;}
   .doc-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
   @media (max-width:680px){.doc-grid{grid-template-columns:1fr;}}
   .doc-card{
@@ -448,6 +458,29 @@
           a UBS wealth advisor at USF's Fall 2026 Internship Showcase changed how I read it.
         </p>
         <a class="project-link" href="docs/ubs-career-brief.pdf" target="_blank" rel="noopener">Read the brief ↗</a>
+      </div>
+    </div>
+    <div class="doc-card policy-card">
+      <span class="kind">Policy analysis · PDF</span>
+      <h3>What the FAIRR Act Would Mean for UBS Wealth Management USA</h3>
+      <p class="frame">
+        A manager at UBS asked what the Financial Artificial Intelligence Risk Reduction Act (S. 5358) would mean for the firm, so I read the bill against the news coverage of it.
+        The report shows I can trace a news claim back to its source and check it against the actual policy text, map who a policy affects, and turn that into a recommendation a busy manager can act on.
+        The biggest finding was that the coverage missed Section 5, the part that would actually change how a broker-dealer like UBS uses AI.
+      </p>
+      <div class="policy-links">
+        <a class="project-link" href="docs/fairr-policy-report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
+        <a class="project-link" href="https://www.pymnts.com/news/artificial-intelligence/2026/top-democrat-unveils-broad-ai-agenda-with-focus-on-financial-risk-and-cybersecurity/" target="_blank" rel="noopener">News article (PYMNTS) ↗</a>
+        <a class="project-link" href="https://www.congress.gov/bill/119th-congress/senate-bill/5358/text" target="_blank" rel="noopener">Bill text ↗</a>
+      </div>
+      <p class="tcap"><strong>Table 1.</strong> Claim check: three claims from PYMNTS (2026) traced to their source and the bill text</p>
+      <div class="table-wrap">
+      <table class="claim-table">
+        <tr><th>Claim in the article</th><th>Source chain</th><th>What S. 5358 says</th><th>Rating</th></tr>
+        <tr><td>The bill would require regulators to address AI-generated content that could disrupt markets.</td><td>Warner's July 2026 agenda, same wording as his 2023 press release. Written before the 2026 text was filed.</td><td>§ 126(b)(2)(A) has FSOC identify these threats; § 126(b)(3) requires a report in 180 days.</td><td>Mostly accurate, incomplete. Leaves out § 5, the SEC rule that binds brokers.</td></tr>
+        <tr><td>Deepfakes of executives or officials could move markets before anyone can verify them.</td><td>The outlet's own framing of Warner's speech. No data or incident cited.</td><td>§ 126(b)(2)(A) names the threat; § 126(f) adds scenario exercises.</td><td>Plausible, unsourced.</td></tr>
+        <tr><td>AI agents raise new questions about liability for AI-initiated transactions.</td><td>Tied by the article to Warner's separate AI AGENT Act draft.</td><td>FAIRR covers it in § 126(b)(2)(B) and § 5 (new SEA § 3(i)(2)(B)(ii)).</td><td>Accurate, but credited to the wrong bill.</td></tr>
+      </table>
       </div>
     </div>
   </div>
