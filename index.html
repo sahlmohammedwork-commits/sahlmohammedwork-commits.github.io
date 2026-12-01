@@ -302,6 +302,15 @@
   }
 
   :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .wrap.hero, .wrap.topnav{padding-left:28px; padding-right:28px;}
+  @media (max-width:640px){
+    .wrap.hero, .wrap.topnav{padding-left:20px; padding-right:20px;}
+    .topnav{gap:16px;}
+    .topnav nav{gap:14px; overflow-x:auto; white-space:nowrap; scrollbar-width:none;}
+    .ticker{grid-template-columns:repeat(2,1fr);}
+    .ticker div:nth-child(2){border-right:none;}
+    .ticker div:nth-child(-n+2){border-bottom:1px solid var(--line);}
+  }
 </style>
 </head>
 <body>
@@ -310,6 +319,7 @@
   <div class="wrap topnav">
     <span class="mark">SM</span>
     <nav>
+      <a href="about.html">About Me</a>
       <a href="#project">Project</a>
       <a href="#briefs">Briefs</a>
       <a href="#experience">Experience</a>
@@ -324,16 +334,14 @@
   <div class="eyebrow">Information Science · Data Science &amp; Analytics</div>
   <h1>Sahl Mohammed</h1>
   <p class="role">
-    Information Science student at the University of South Florida, concentrating in
-    <strong>Data Science &amp; Analytics</strong>. I build quantitative tools on the side —
-    most recently a calibrated sports-forecasting platform — and manage an industrial
-    asset portfolio alongside coursework.
+    I'm Sahl Mohammed, a USF Information Science student graduating in December 2026 with a concentration in Data Science and Analytics. I've helped manage my family's industrial facility in Hyderabad since 2018 and built a UFC prediction platform trained on more than 7,000 fights. I'm looking for operations and analytics roles where data helps a business run better.
   </p>
   <div class="contact-row">
     <a class="pill primary" href="mailto:sahlmohammedwork@gmail.com">Email me</a>
     <a class="pill" href="https://www.linkedin.com/in/sahlmohammed" target="_blank" rel="noopener">LinkedIn</a>
     <a class="pill" href="https://github.com/sahlmohammedwork-commits" target="_blank" rel="noopener">GitHub</a>
     <a class="pill" href="https://sahlufc.onrender.com" target="_blank" rel="noopener">Live project ↗</a>
+    <a class="pill" href="about.html">Watch my intro →</a>
   </div>
   <div class="ticker">
     <div><span class="num">0.67</span><span class="lbl">Model AUC</span></div>
@@ -355,6 +363,7 @@
         industrial-leasing portfolio across two countries, which is its own lesson
         in compliance, negotiation, and keeping systems running with no one watching.
       </p>
+      <p style="margin:18px 0 0;"><a class="project-link" href="about.html">Videos: about me and my career goals →</a></p>
     </div>
     <div class="fact-list">
       <div class="fact"><span class="k">Location</span><span class="v">Tampa, FL</span></div>
@@ -585,7 +594,7 @@
         <a class="pill" href="https://www.linkedin.com/in/sahlmohammed" target="_blank" rel="noopener">LinkedIn</a>
         <a class="pill" href="https://github.com/sahlmohammedwork-commits" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <span class="foot-note">Tampa, FL · Updated Oct 2026</span>
+      <span class="foot-note">Tampa, FL · Updated Dec 2026</span>
     </div>
   </div>
 </footer>
