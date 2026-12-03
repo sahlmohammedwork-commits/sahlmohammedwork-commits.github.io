@@ -305,6 +305,8 @@
 
   .vid-block{display:grid; grid-template-columns:1fr; gap:22px; margin-bottom:8px;}
   .video{position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--surface-2); box-shadow:var(--shadow);}
+  .video.portrait{aspect-ratio:9/16; max-width:340px; background:#000;}
+  .video video{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000;}
   .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
   .video .soon{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; color:var(--ink-faint);}
   .vid-q{font-family:var(--serif); font-size:22px; font-weight:600; margin:0 0 4px;}
@@ -338,7 +340,7 @@
 <header class="hero wrap" style="padding-bottom:28px;">
   <div class="eyebrow">About Me</div>
   <h1>Hi, I'm Sahl.</h1>
-  <p class="role">I'm Sahl Mohammed, a USF Information Science student graduating in December 2026 with a concentration in Data Science and Analytics. I've helped manage my family's industrial facility in Hyderabad since 2018 and built a UFC prediction platform trained on more than 7,000 fights. I'm looking for operations and analytics roles where data helps a business run better.</p>
+  <p class="role">I'm Sahl Mohammed, a USF Information Science student (Data Science and Analytics) graduating in December 2026. I've managed an industrial warehouse property in India, interned in IT at Team Titans, and built BeltMath, an MMA research platform. I'm pursuing operations and data analyst roles where strong communication matters as much as the numbers.</p>
   <a class="back" href="index.html">← Back to portfolio</a>
 </header>
 
@@ -346,13 +348,15 @@
   <div class="wrap vid-block">
     <div>
       <div class="sec-head"><span class="idx">01</span><h2>Tell me about yourself</h2></div>
-      <p class="vid-note">90 second video · captions on</p>
-      <div class="video" id="video-bio">
-        <!-- VIDEO:video-bio -->
-        <div class="soon">Video coming soon</div>
+      <p class="vid-note">About 85 seconds · captioned</p>
+      <div class="video portrait" id="video-bio">
+        <video controls playsinline preload="metadata" poster="videos/about-me.jpg" aria-label="Video: Tell me about yourself">
+          <source src="videos/about-me.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="videos/about-me.mp4">Download it here</a>.
+        </video>
       </div>
     </div>
-    <p class="vid-para">I'm Sahl Mohammed, an Information Science student at USF graduating in December 2026, with a focus on Data Science and Analytics. I split my time between Tampa and Hyderabad, India, where I've helped manage my family's industrial facility since 2018. That work taught me how a business runs day to day, from leases to vendors. I also interned in IT at Team Titans and earned Azure, AWS and CompTIA certifications. My favorite project is a UFC prediction tool I built myself, trained on more than 7,000 fights. It came from a lifelong love of MMA and boxing. I like working where data meets real operations.</p>
+    <p class="vid-para">I'm Sahl Mohammed, a senior at the University of South Florida graduating in December 2026 with a B.S. in Information Science and a concentration in Data Science and Analytics. One of my biggest roles has been as an industrial asset manager, overseeing a warehouse property in India, which grew out of my lifelong interest in real estate. Closer to my major, I interned in IT at Team Titans IT Solutions, where I shadowed senior developers and helped keep Azure operations running smoothly. That experience pushed me to start my own project, BeltMath, a research platform for mixed martial arts that lets you compare fighters and market odds. At Hillsborough Community College, I served as Director of Communications for Student Government, handling outreach and bringing in vendors for events. In this video I share who I am and what drives me.</p>
   </div>
 </section>
 
@@ -360,15 +364,17 @@
   <div class="wrap vid-block">
     <div>
       <div class="sec-head"><span class="idx">02</span><h2>What I'm working toward</h2></div>
-      <p class="vid-note">90 second video · captions on</p>
-      <div class="video" id="video-career">
-        <!-- VIDEO:video-career -->
-        <div class="soon">Video coming soon</div>
+      <p class="vid-note">About 60 seconds · captioned</p>
+      <div class="video portrait" id="video-career">
+        <video controls playsinline preload="metadata" poster="videos/career-goals.jpg" aria-label="Video: What I'm working toward">
+          <source src="videos/career-goals.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="videos/career-goals.mp4">Download it here</a>.
+        </video>
       </div>
     </div>
     <div>
-      <p class="vid-para">After graduation, I want to work as an operations analyst, using data to help a business run better. My top goal is the business side of sports, especially the UFC, and my second path is operations in finance. The outlook is strong. The U.S. Bureau of Labor Statistics (2026) projects operations research analyst jobs to grow 12 percent from 2025 to 2035, much faster than average. To get there, I'm applying to operations roles in sports and finance, staying in touch with recruiters I've met through USF, and improving my UFC model. I also plan to apply to Georgia Tech's online master's in analytics so I can keep learning while I work.</p>
-      <p class="src">U.S. Bureau of Labor Statistics. (2026, October 29). Operations research analysts. In <em>Occupational outlook handbook</em>. U.S. Department of Labor. Retrieved December 1, 2026, from <a href="https://www.bls.gov/ooh/math/operations-research-analysts.htm" target="_blank" rel="noopener">https://www.bls.gov/ooh/math/operations-research-analysts.htm</a></p>
+      <p class="vid-para">After graduation, I'm aiming for an analyst role at a major firm, whether that's an operations analyst or a data analyst position. I've always considered communication one of my biggest strengths, so I want a role where I work with people and explain what the data means. The outlook supports this path. The U.S. Bureau of Labor Statistics (2026) projects management analyst jobs to grow 10 percent from 2025 to 2035, much faster than average. To get there, I've been networking on LinkedIn, meeting people for coffee chats, and reaching out to contacts who can connect me with opportunities. I'm also preparing for interviews and sharpening my skills, from public speaking to Excel and PowerPoint. In this video I walk through where I'm headed and how I'm getting there.</p>
+      <p class="src">U.S. Bureau of Labor Statistics. (2026, August 27). Management analysts. In <em>Occupational outlook handbook</em>. U.S. Department of Labor. Retrieved December 2, 2026, from <a href="https://www.bls.gov/ooh/business-and-financial/management-analysts.htm" target="_blank" rel="noopener">https://www.bls.gov/ooh/business-and-financial/management-analysts.htm</a></p>
     </div>
   </div>
 </section>
